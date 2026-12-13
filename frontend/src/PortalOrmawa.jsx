@@ -176,8 +176,8 @@ export default function App() {
   };
 
   const list = events.filter((e) => (kat === "Semua" || e.kat === kat || e.org === kat) && (!onlySaved || saved.includes(e.id)) && (e.judul + e.org).toLowerCase().includes(q.toLowerCase()));
-  const nav = [["home", "Beranda", Home], ["tiket", "Tiket", Ticket], ["chat", "Chatbot", MessageCircle]];
-
+  const nav = [["home", "Beranda", Home], ["tiket", "Tiket", Ticket]];
+  
   return <div className="app"><style>{CSS}</style>
     <div className="bg-mesh" /><div className="bg-grid" /><div className="orb orb-1" /><div className="orb orb-2" />
     <div className="content-layer">
