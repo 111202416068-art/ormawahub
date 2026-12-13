@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Ormawa {
+  id_ormawa       Int                @id @default(autoincrement())
+  nama_ormawa     String             @unique
+  kategori        String
+  email_admin     String             @unique
+  password_hash   String
+  status_approval String             @default("PENDING")
+  events          Event[]
+  faqs            FaqKnowledgeBase[]
+  createdAt       DateTime           @default(now())
+}
+
+model Mahasiswa {
+  id_mahasiswa   Int           @id @default(autoincrement())
+  nim            String        @unique
+  nama_mahasiswa String
+  email          String        @unique
+  no_telepon     String
+  program_studi  String
+  angkatan       String
+  password_hash  String
+  pendaftaran    Pendaftaran[]
+}
+
+model Event {
+  id_event             Int           @id @default(autoincrement())
+  id_ormawa            Int
+  ormawa               Ormawa        @relation(fields: [id_ormawa], references: [id_ormawa])
+  nama_event           String
+  deskripsi            String
+  tanggal_event        String
+  waktu_lokasi         String
+  kuota                Int
+  biaya                Int           @default(0)
+  poin_skp             Int           @default(0)
+  ketentuan_sertifikat String
+  status_event         String        @default("Dibuka")
+  pendaftaran          Pendaftaran[]
+}
+
+model Pendaftaran {
+  id_pendaftaran     Int       @id @default(autoincrement())
+  id_mahasiswa       Int
+  mahasiswa          Mahasiswa @relation(fields: [id_mahasiswa], references: [id_mahasiswa])
+  id_event           Int
+  event              Event     @relation(fields: [id_event], references: [id_event])
+  tanggal_daftar     DateTime  @default(now())
+  bukti_pembayaran   String?
+  status_pembayaran  String    @default("Belum Bayar")
+  status_pendaftaran String    @default("Menunggu Verifikasi")
+  kode_eticket       String    @unique
+}
+
+model FaqKnowledgeBase {
+  id_faq             Int      @id @default(autoincrement())
+  id_ormawa          Int?
+  ormawa             Ormawa?  @relation(fields: [id_ormawa], references: [id_ormawa])
+  pertanyaan         String
+  jawaban            String
+  kategori           String
+  tanggal_diperbarui DateTime @updatedAt
+}
+
+model UnansweredInquiry {
+  id         Int      @id @default(autoincrement())
+  pertanyaan String
+  status     String   @default("OPEN")
+  createdAt  DateTime @default(now())
+}
