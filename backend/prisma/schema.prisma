@@ -37,6 +37,7 @@ model Event {
   ormawa               Ormawa        @relation(fields: [id_ormawa], references: [id_ormawa])
   nama_event           String
   deskripsi            String
+  poster               String?
   tanggal_event        String
   waktu_lokasi         String
   kuota                Int
