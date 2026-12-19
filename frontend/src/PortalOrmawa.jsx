@@ -936,7 +936,7 @@ function Landing({ events, orgs, go, open }) {
         <div className="glass shine card-hover overflow-hidden border-blue-400/30">
           {feat.poster && <img src={feat.poster} alt={"Poster " + feat.judul} className="w-full h-52 object-cover border-b border-white/10" />}
           <div className="p-6 space-y-4">
-            <div className="flex justify-between items-center"><Badge c="#1856FF">Sorotan Terdekat</Badge><span className="mono text-xs text-blue-300 font-bold">{feat.org}</span></div>
+            <div className="flex justify-between items-center"><Badge c="#1856FF">Acara Terbaru</Badge><span className="mono text-xs text-blue-300 font-bold">{feat.org}</span></div>
             <div><h2 className="text-xl font-extrabold leading-snug">{feat.judul}</h2><p className="text-sm text-gray-500 mt-1.5 line-clamp-2">{feat.desk}</p></div>
             <div className="flex flex-wrap gap-3 text-xs text-gray-500 mono">
               <span className="inline-flex items-center gap-1"><Calendar size={14} className="text-blue-400" /> {feat.tgl}</span>
@@ -953,7 +953,7 @@ function Landing({ events, orgs, go, open }) {
     <section className="grid md:grid-cols-3 gap-4">{[[Users, "Satu Pintu Semua Ormawa & UKM", "Himpunan, BEM, dan UKM dalam satu katalog terpusat."], [MessageCircle, "AI Chatbot FAQ 24/7", "Tanya biaya, jadwal, dan syarat kapan saja secara instan."], [Ticket, "E-Ticket Digital Instan", "Acara gratis langsung terbit, berbayar otomatis setelah verifikasi."]].map(([I, t, d], idx) => <div key={t} className={`glass card-hover p-6 anim-up d-${idx + 1}`}><div className="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center"><I size={22} className="text-blue-400" /></div><h2 className="font-bold text-lg mt-4">{t}</h2><p className="text-sm text-gray-600 mt-1.5 leading-relaxed">{d}</p></div>)}</section>
 
     {near.length > 0 && <section className="glass p-6 anim-up d-3">
-      <div className="flex justify-between items-center mb-3"><h2 className="text-xl font-bold">Acara terdekat</h2><span className="text-xs mono text-gray-500">Klik untuk detail</span></div>
+      <div className="flex justify-between items-center mb-3"><h2 className="text-xl font-bold">Baru saja dirilis</h2><span className="text-xs mono text-gray-500">Klik untuk detail</span></div>
       {near.map((e) => <button key={e.id} className="w-full flex flex-wrap justify-between items-center gap-3 text-left py-3.5 px-3 rounded-xl hover:bg-white/10 transition-all border-b border-white/10" onClick={() => open(e.id)}>
         <span className="flex items-center gap-3">
           {e.poster && <img src={e.poster} alt="" className="w-11 h-14 object-cover rounded-lg shrink-0 border border-white/15" />}

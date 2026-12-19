@@ -203,7 +203,7 @@ app.get('/api/ormawa', async (_, res) => {
   const list = await prisma.ormawa.findMany({
     where: { status_approval: 'APPROVED' },
     select: { id_ormawa: true, nama_ormawa: true, kategori: true },
-    orderBy: { id_ormawa: 'asc' }
+    orderBy: { id_ormawa: 'desc' }
   });
   res.json(list);
 });
@@ -211,7 +211,7 @@ app.get('/api/ormawa', async (_, res) => {
 app.get('/api/events', async (_, res) => {
   const events = await prisma.event.findMany({
     include: { ormawa: true, _count: { select: { pendaftaran: true } } },
-    orderBy: { id_event: 'asc' }
+    orderBy: { id_event: 'desc' }
   });
   res.json(events);
 });
